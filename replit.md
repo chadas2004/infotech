@@ -26,6 +26,7 @@ Preferred communication style: Simple, everyday language.
 - Custom elevation system with hover and active states (`hover-elevate`, `active-elevate-2`)
 - Design inspired by modern B2B/SaaS platforms (Stripe, Vercel, Linear)
 - Professional blue primary color (220 90% 45%) with green accent for CTAs (142 70% 45%)
+- Company logo featuring Africa map with circuit board/network design integrated throughout the site
 
 **State Management**: React Query (TanStack Query) for server state management with aggressive caching strategies (staleTime: Infinity, no refetch on window focus).
 
@@ -91,6 +92,19 @@ Preferred communication style: Simple, everyday language.
 - React Hook Form with Zod resolvers for form validation
 - date-fns for date manipulation
 - cmdk for command palette functionality
+- Framer Motion for animations and micro-interactions
+
+**Animation System**:
+- FadeIn component: Fade and slide animations from various directions (up/down/left/right)
+- StaggerContainer/StaggerItem: Sequential animations for lists and grids
+- AnimatedImage: Image zoom effects with hover interactions
+- ScaleIn: Scale-up animations on scroll
+- Hero section: Background zoom-in effect (scale 1.1 → 1) with staggered text animations
+- Service cards: Hover lift effect (y: -8px) with 360° icon rotation on hover
+- Stats section: Spring-based scale animations with staggered delays
+- Button animations: Scale effects on hover and tap
+- Logo: Subtle hover scale animation
+- All animations use viewport detection and trigger once on scroll into view
 
 **Build & Development Tools**:
 - Vite for frontend bundling
