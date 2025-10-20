@@ -1,23 +1,23 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { getSession } from "./replitAuth";
+import { setupLocalAuth, isAdmin } from "./localAuth";
 import { insertContactMessageSchema, insertQuoteRequestSchema, insertServiceSchema } from "@shared/schema";
+import passport from "passport";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  await setupAuth(app);
+  // Setup session and passport
+  app.set("trust proxy", 1);
+  app.use(getSession());
+  app.use(passport.initialize());
+  app.use(passport.session());
 
-  // Auth routes
-  app.get("/api/auth/user", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+  passport.serializeUser((user: Express.User, cb) => cb(null, user));
+  passport.deserializeUser((user: Express.User, cb) => cb(null, user));
+
+  // Setup local authentication for admin
+  setupLocalAuth(app);
 
   // Public contact message submission
   app.post("/api/contact", async (req, res) => {
@@ -69,7 +69,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin routes - Protected
-  app.get("/api/admin/messages", isAuthenticated, async (req, res) => {
+  app.get("/api/admin/messages", isAdmin, async (req, res) => {
     try {
       const messages = await storage.getAllContactMessages();
       res.json(messages);
@@ -79,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/admin/messages/:id/read", isAuthenticated, async (req, res) => {
+  app.patch("/api/admin/messages/:id/read", isAdmin, async (req, res) => {
     try {
       await storage.markContactMessageAsRead(req.params.id);
       res.json({ success: true });
@@ -89,7 +89,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/admin/messages/:id", isAuthenticated, async (req, res) => {
+  app.delete("/api/admin/messages/:id", isAdmin, async (req, res) => {
     try {
       await storage.deleteContactMessage(req.params.id);
       res.json({ success: true });
@@ -99,7 +99,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/quotes", isAuthenticated, async (req, res) => {
+  app.get("/api/admin/quotes", isAdmin, async (req, res) => {
     try {
       const quotes = await storage.getAllQuoteRequests();
       res.json(quotes);
@@ -109,7 +109,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/admin/quotes/:id/status", isAuthenticated, async (req, res) => {
+  app.patch("/api/admin/quotes/:id/status", isAdmin, async (req, res) => {
     try {
       const { status } = req.body;
       await storage.updateQuoteStatus(req.params.id, status);
@@ -120,7 +120,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/admin/quotes/:id/read", isAuthenticated, async (req, res) => {
+  app.patch("/api/admin/quotes/:id/read", isAdmin, async (req, res) => {
     try {
       await storage.markQuoteAsRead(req.params.id);
       res.json({ success: true });
@@ -130,7 +130,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/admin/quotes/:id", isAuthenticated, async (req, res) => {
+  app.delete("/api/admin/quotes/:id", isAdmin, async (req, res) => {
     try {
       await storage.deleteQuoteRequest(req.params.id);
       res.json({ success: true });
@@ -140,7 +140,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/services", isAuthenticated, async (req, res) => {
+  app.get("/api/admin/services", isAdmin, async (req, res) => {
     try {
       const services = await storage.getAllServices();
       res.json(services);
@@ -150,7 +150,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/admin/services", isAuthenticated, async (req, res) => {
+  app.post("/api/admin/services", isAdmin, async (req, res) => {
     try {
       const validatedData = insertServiceSchema.parse(req.body);
       const service = await storage.createService(validatedData);
@@ -161,7 +161,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/admin/services/:id", isAuthenticated, async (req, res) => {
+  app.patch("/api/admin/services/:id", isAdmin, async (req, res) => {
     try {
       const service = await storage.updateService(req.params.id, req.body);
       res.json(service);
@@ -171,7 +171,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/admin/services/:id", isAuthenticated, async (req, res) => {
+  app.delete("/api/admin/services/:id", isAdmin, async (req, res) => {
     try {
       await storage.deleteService(req.params.id);
       res.json({ success: true });
