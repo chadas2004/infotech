@@ -39,12 +39,23 @@ Preferred communication style: Simple, everyday language.
 **Server Framework**: Express.js running on Node.js with TypeScript.
 
 **API Design**: RESTful API endpoints organized in `/api` namespace:
-- `/api/auth/*` - Authentication and user management
+- `/api/admin/*` - Admin authentication (login, logout, status)
 - `/api/contact` - Public contact form submissions
 - `/api/quotes` - Quote request submissions
 - `/api/services` - Service listings (public and admin endpoints)
 
-**Authentication**: Replit Auth integration using OpenID Connect (OIDC) with passport.js strategies. Session-based authentication with PostgreSQL session storage. Protected routes use `isAuthenticated` middleware.
+**Authentication**: Local username/password authentication using passport-local strategy. Session-based authentication with PostgreSQL session storage. Protected admin routes use `isAdmin` middleware.
+
+**Admin Credentials**:
+- Username: `infotech2025`
+- Password: `infotech2025` (stored as bcrypt hash in database)
+- Login page: `/login`
+
+**Authentication Flow**:
+- Unauthenticated users accessing `/admin/*` routes are redirected to `/login`
+- Login POST to `/api/admin/login` with username/password
+- Logout POST to `/api/admin/logout`
+- Status check GET `/api/admin/status` returns authentication state
 
 **Request Logging**: Custom middleware logs API requests with method, path, status code, duration, and response preview (truncated to 80 characters).
 
@@ -60,8 +71,9 @@ Preferred communication style: Simple, everyday language.
 **ORM**: Drizzle ORM for type-safe database operations with Zod schema validation.
 
 **Schema Design**:
-- `sessions` - Session storage (required for Replit Auth)
-- `users` - User profiles with OAuth data
+- `sessions` - Session storage (required for passport.js)
+- `users` - User profiles (legacy, not currently used)
+- `admins` - Admin accounts with username and bcrypt password hash
 - `contactMessages` - Contact form submissions with read tracking
 - `quoteRequests` - Quote requests with status management
 - `services` - Service catalog with slug-based routing, active/inactive status
@@ -72,10 +84,11 @@ Preferred communication style: Simple, everyday language.
 
 ### External Dependencies
 
-**Authentication Provider**: 
-- Replit Auth (OpenID Connect)
+**Authentication**:
+- passport.js with passport-local strategy for username/password authentication
+- bcryptjs for password hashing
 - Session management via `connect-pg-simple`
-- Environment variables: `ISSUER_URL`, `REPL_ID`, `SESSION_SECRET`
+- Environment variable: `SESSION_SECRET`
 
 **Database Service**: 
 - Neon PostgreSQL (serverless)
@@ -113,4 +126,15 @@ Preferred communication style: Simple, everyday language.
 - Tailwind CSS with PostCSS
 - Replit-specific Vite plugins
 
-**Environment Configuration**: Requires `DATABASE_URL`, `REPLIT_DOMAINS`, `ISSUER_URL`, `REPL_ID`, and `SESSION_SECRET` environment variables for full functionality.
+**Environment Configuration**: Requires `DATABASE_URL`, `REPLIT_DOMAINS`, and `SESSION_SECRET` environment variables for full functionality.
+
+### Recent Changes (October 2025)
+
+**Authentication System Migration**:
+- Replaced Replit Auth (OAuth/OIDC) with local username/password authentication
+- Implemented passport-local strategy for admin login
+- Created `admins` table in database for storing admin credentials
+- Added `/login` page with username/password form
+- Admin credentials: username `infotech2025`, password `infotech2025`
+- All admin routes now protected with `isAdmin` middleware instead of `isAuthenticated`
+- Login/logout flow updated to use `/api/admin/login` and `/api/admin/logout` endpoints
