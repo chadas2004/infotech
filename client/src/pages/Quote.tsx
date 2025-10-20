@@ -20,23 +20,39 @@ export default function Quote() {
     description: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    //todo: remove mock functionality - quote submission
-    console.log("Quote request submitted:", formData);
-    toast({
-      title: "Demande envoyée !",
-      description: "Nous étudions votre demande et vous répondrons sous 24h.",
-    });
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      company: "",
-      service: "",
-      budget: "",
-      description: "",
-    });
+    try {
+      const response = await fetch("/api/quotes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send quote request");
+      }
+
+      toast({
+        title: "Demande envoyée !",
+        description: "Nous étudions votre demande et vous répondrons sous 24h.",
+      });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        service: "",
+        budget: "",
+        description: "",
+      });
+    } catch (error) {
+      toast({
+        title: "Erreur",
+        description: "Impossible d'envoyer la demande. Veuillez réessayer.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
