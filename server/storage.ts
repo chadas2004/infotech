@@ -3,6 +3,7 @@ import {
   contactMessages,
   quoteRequests,
   services,
+  admins,
   type User,
   type UpsertUser,
   type ContactMessage,
@@ -11,6 +12,7 @@ import {
   type InsertQuoteRequest,
   type Service,
   type InsertService,
+  type Admin,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -19,6 +21,9 @@ export interface IStorage {
   // User operations (mandatory for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+
+  // Admin operations
+  getAdminByUsername(username: string): Promise<Admin | undefined>;
 
   // Contact message operations
   createContactMessage(message: InsertContactMessage): Promise<ContactMessage>;
@@ -65,6 +70,12 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return user;
+  }
+
+  // Admin operations
+  async getAdminByUsername(username: string): Promise<Admin | undefined> {
+    const [admin] = await db.select().from(admins).where(eq(admins.username, username));
+    return admin;
   }
 
   // Contact message operations
