@@ -40,13 +40,36 @@ export function Header() {
               whileTap={{ scale: 0.95 }}
             />
             <motion.span 
-              className="font-bold text-lg hidden sm:inline bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"
+              className="font-bold text-lg hidden sm:inline relative overflow-hidden group"
               whileHover={{ 
                 scale: 1.05,
                 transition: { duration: 0.2 }
               }}
             >
-              Africa Infotech Innovation
+              <motion.span
+                className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent"
+                style={{
+                  backgroundSize: '200% auto',
+                }}
+                animate={{
+                  backgroundPosition: ['0% center', '200% center', '0% center'],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+              >
+                Africa Infotech Innovation
+              </motion.span>
+              <motion.span
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                initial={{ x: '-100%' }}
+                whileHover={{ 
+                  x: '100%',
+                  transition: { duration: 0.6, ease: "easeInOut" }
+                }}
+              />
             </motion.span>
           </motion.div>
         </Link>
