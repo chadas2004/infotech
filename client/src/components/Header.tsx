@@ -3,6 +3,8 @@ import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { motion } from "framer-motion";
+import logo from "@assets/Africa_Infotech_Innovation_logo_d714841a_1760976200471.png";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
@@ -20,12 +22,20 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" data-testid="link-home">
-          <div className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">AI</span>
-            </div>
-            <span className="font-bold text-lg hidden sm:inline">Africa Infotech Innovation</span>
-          </div>
+          <motion.div 
+            className="flex items-center space-x-3"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.2 }}
+          >
+            <img 
+              src={logo} 
+              alt="Africa Infotech Innovation" 
+              className="w-10 h-10 object-contain"
+            />
+            <span className="font-bold text-lg hidden sm:inline bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              Africa Infotech Innovation
+            </span>
+          </motion.div>
         </Link>
 
         <nav className="hidden md:flex items-center gap-6">
