@@ -15,6 +15,7 @@ export function Header() {
     { href: "/", label: "Accueil" },
     { href: "/services", label: "Services" },
     { href: "/a-propos", label: "À Propos" },
+    { href: "/equipe", label: "Équipe" },
     { href: "/contact", label: "Contact" },
   ];
 

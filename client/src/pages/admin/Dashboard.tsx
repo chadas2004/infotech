@@ -26,6 +26,11 @@ export default function Dashboard() {
     enabled: isAuthenticated,
   });
 
+  const { data: team } = useQuery({
+    queryKey: ["/api/admin/team"],
+    enabled: isAuthenticated,
+  });
+
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       toast({
@@ -54,6 +59,7 @@ export default function Dashboard() {
   const unreadMessages = Array.isArray(messages) ? messages.filter((m: any) => !m.read).length : 0;
   const pendingQuotes = Array.isArray(quotes) ? quotes.filter((q: any) => q.status === "pending").length : 0;
   const activeServices = Array.isArray(services) ? services.filter((s: any) => s.active).length : 0;
+  const activeTeamMembers = Array.isArray(team) ? team.filter((t: any) => t.active).length : 0;
 
   return (
     <div className="container mx-auto px-6 py-8">
@@ -116,17 +122,19 @@ export default function Dashboard() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Visiteurs</CardTitle>
+            <CardTitle className="text-sm font-medium">Équipe</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">-</div>
-            <p className="text-xs text-muted-foreground">Bientôt disponible</p>
+            <div className="text-2xl font-bold">{Array.isArray(team) ? team.length : 0}</div>
+            <p className="text-xs text-muted-foreground">
+              {activeTeamMembers} actif{activeTeamMembers !== 1 ? "s" : ""}
+            </p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Link href="/admin/messages">
           <Card className="hover-elevate cursor-pointer transition-all">
             <CardHeader>
@@ -179,6 +187,25 @@ export default function Dashboard() {
             <CardContent>
               <Button className="w-full" data-testid="button-manage-services">
                 Gérer les services
+              </Button>
+            </CardContent>
+          </Card>
+        </Link>
+
+        <Link href="/admin/team">
+          <Card className="hover-elevate cursor-pointer transition-all">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Gestion de l'Équipe
+              </CardTitle>
+              <CardDescription>
+                Ajouter, modifier ou supprimer des membres
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button className="w-full" data-testid="button-manage-team">
+                Gérer l'équipe
               </Button>
             </CardContent>
           </Card>
