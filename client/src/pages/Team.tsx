@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Mail, Linkedin, Twitter } from "lucide-react";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Team() {
+  const { t } = useLanguage();
   const { data: members, isLoading } = useQuery({
     queryKey: ["/api/team"],
   });
@@ -15,7 +17,7 @@ export default function Team() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4" />
-          <p className="text-muted-foreground">Chargement...</p>
+          <p className="text-muted-foreground">{t("common.loading")}</p>
         </div>
       </div>
     );
@@ -23,23 +25,21 @@ export default function Team() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
       <section className="relative py-20 bg-gradient-to-br from-background via-primary/5 to-background overflow-hidden">
         <div className="container mx-auto px-6">
           <FadeIn direction="up">
             <div className="max-w-3xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Notre Équipe
+                {t("team.hero.title")}
               </h1>
               <p className="text-xl text-muted-foreground">
-                Rencontrez les experts qui transforment vos idées en réalité technologique
+                {t("team.hero.subtitle")}
               </p>
             </div>
           </FadeIn>
         </div>
       </section>
 
-      {/* Team Members Section */}
       <section className="py-20">
         <div className="container mx-auto px-6">
           {!Array.isArray(members) || members.length === 0 ? (
@@ -47,7 +47,7 @@ export default function Team() {
               <Card className="max-w-2xl mx-auto">
                 <CardContent className="py-12 text-center">
                   <p className="text-muted-foreground">
-                    Notre équipe sera bientôt présentée ici.
+                    {t("team.empty")}
                   </p>
                 </CardContent>
               </Card>
