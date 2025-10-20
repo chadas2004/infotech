@@ -1,8 +1,11 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
 import logo from "@assets/Africa_Infotech_Innovation_logo_d714841a_1760976200471.png";
 
 export function Footer() {
+  const { t } = useLanguage();
+  
   return (
     <footer className="bg-card border-t">
       <div className="container mx-auto px-6 py-12">
@@ -17,38 +20,38 @@ export function Footer() {
               <span className="font-bold text-lg">Africa Infotech Innovation</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              Solutions informatiques professionnelles pour votre entreprise en Afrique.
+              {t("footer.description")}
             </p>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Navigation</h3>
+            <h3 className="font-semibold mb-4">{t("footer.navigation")}</h3>
             <ul className="space-y-2">
               <li>
                 <Link href="/" data-testid="link-footer-home">
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Accueil
+                    {t("nav.home")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/services" data-testid="link-footer-services">
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Services
+                    {t("nav.services")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/a-propos" data-testid="link-footer-about">
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    À Propos
+                    {t("nav.about")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/contact" data-testid="link-footer-contact">
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Contact
+                    {t("nav.contact")}
                   </span>
                 </Link>
               </li>
@@ -56,33 +59,33 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Services</h3>
+            <h3 className="font-semibold mb-4">{t("footer.services")}</h3>
             <ul className="space-y-2">
               <li>
                 <Link href="/services/developpement-web" data-testid="link-footer-web-dev">
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Développement Web
+                    {t("services.web")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/services/cybersecurite" data-testid="link-footer-security">
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Cybersécurité
+                    {t("services.security")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/services/infrastructure" data-testid="link-footer-infrastructure">
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Infrastructure IT
+                    {t("services.infrastructure")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/services/cloud" data-testid="link-footer-cloud">
                   <span className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Solutions Cloud
+                    {t("services.cloud")}
                   </span>
                 </Link>
               </li>
@@ -90,7 +93,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Contact</h3>
+            <h3 className="font-semibold mb-4">{t("footer.contact")}</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2">
                 <Phone className="h-4 w-4 mt-0.5 text-muted-foreground" />
@@ -105,7 +108,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 text-muted-foreground" />
-                <p className="text-sm text-muted-foreground">Bénin, Afrique de l'Ouest</p>
+                <p className="text-sm text-muted-foreground">{t("contact.location")}</p>
               </li>
             </ul>
           </div>
@@ -113,7 +116,7 @@ export function Footer() {
 
         <div className="border-t mt-8 pt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Africa Infotech Innovation. Tous droits réservés.
+            © {new Date().getFullYear()} Africa Infotech Innovation. {t("footer.rights")}
           </p>
         </div>
       </div>

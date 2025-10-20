@@ -1,6 +1,8 @@
 import { Link, useLocation } from "wouter";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { useLanguage } from "./LanguageProvider";
+import { LanguageToggle } from "./LanguageToggle";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -8,15 +10,16 @@ import logo from "@assets/Africa_Infotech_Innovation_logo_d714841a_1760976200471
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { href: "/", label: "Accueil" },
-    { href: "/services", label: "Services" },
-    { href: "/a-propos", label: "À Propos" },
-    { href: "/equipe", label: "Équipe" },
-    { href: "/contact", label: "Contact" },
+    { href: "/", label: t("nav.home") },
+    { href: "/services", label: t("nav.services") },
+    { href: "/a-propos", label: t("nav.about") },
+    { href: "/equipe", label: t("nav.team") },
+    { href: "/contact", label: t("nav.contact") },
   ];
 
   return (
@@ -88,8 +91,9 @@ export function Header() {
             </Link>
           ))}
           <Link href="/devis" data-testid="link-devis">
-            <Button size="sm" data-testid="button-devis-header">Demander un Devis</Button>
+            <Button size="sm" data-testid="button-devis-header">{t("nav.quote")}</Button>
           </Link>
+          <LanguageToggle />
           <Button
             variant="ghost"
             size="icon"
@@ -101,6 +105,7 @@ export function Header() {
         </nav>
 
         <div className="flex md:hidden items-center gap-2">
+          <LanguageToggle />
           <Button
             variant="ghost"
             size="icon"
@@ -137,7 +142,7 @@ export function Header() {
             ))}
             <Link href="/devis">
               <Button className="w-full" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-devis">
-                Demander un Devis
+                {t("nav.quote")}
               </Button>
             </Link>
           </nav>
