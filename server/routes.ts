@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { getSession } from "./replitAuth";
 import { setupLocalAuth, isAdmin } from "./localAuth";
-import { insertContactMessageSchema, insertQuoteRequestSchema, insertServiceSchema } from "@shared/schema";
+import { insertContactMessageSchema, insertQuoteRequestSchema, insertServiceSchema, insertTeamMemberSchema } from "@shared/schema";
 import passport from "passport";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -65,6 +65,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching service:", error);
       res.status(500).json({ message: "Failed to fetch service" });
+    }
+  });
+
+  // Public team members list
+  app.get("/api/team", async (req, res) => {
+    try {
+      const members = await storage.getActiveTeamMembers();
+      res.json(members);
+    } catch (error) {
+      console.error("Error fetching team members:", error);
+      res.status(500).json({ message: "Failed to fetch team members" });
     }
   });
 
@@ -178,6 +189,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting service:", error);
       res.status(500).json({ message: "Failed to delete service" });
+    }
+  });
+
+  // Admin team members management
+  app.get("/api/admin/team", isAdmin, async (req, res) => {
+    try {
+      const members = await storage.getAllTeamMembers();
+      res.json(members);
+    } catch (error) {
+      console.error("Error fetching all team members:", error);
+      res.status(500).json({ message: "Failed to fetch team members" });
+    }
+  });
+
+  app.post("/api/admin/team", isAdmin, async (req, res) => {
+    try {
+      const validatedData = insertTeamMemberSchema.parse(req.body);
+      const member = await storage.createTeamMember(validatedData);
+      res.status(201).json(member);
+    } catch (error: any) {
+      console.error("Error creating team member:", error);
+      res.status(400).json({ message: error.message || "Failed to create team member" });
+    }
+  });
+
+  app.patch("/api/admin/team/:id", isAdmin, async (req, res) => {
+    try {
+      const member = await storage.updateTeamMember(req.params.id, req.body);
+      res.json(member);
+    } catch (error) {
+      console.error("Error updating team member:", error);
+      res.status(500).json({ message: "Failed to update team member" });
+    }
+  });
+
+  app.delete("/api/admin/team/:id", isAdmin, async (req, res) => {
+    try {
+      await storage.deleteTeamMember(req.params.id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting team member:", error);
+      res.status(500).json({ message: "Failed to delete team member" });
     }
   });
 
