@@ -1,0 +1,116 @@
+Je veux créer un site web professionnel avancé pour présenter et vendre mes services informatiques.
+Le site doit être moderne, puissant, sécurisé, responsive, rapide et évolutif.
+
+👉 Inspiration principale : https://megatech-web.com/
+
+Le design, la structure, l’ergonomie et la qualité doivent au minimum égaler ou dépasser ce modèle.
+
+🔰 1. Identité de la marque
+
+Nom de l’entreprise : Africa Infotech Innovation
+Logo : (image fournie) – il doit être visible sur toutes les pages, dans l’en-tête et le pied de page.
+
+🔰 2. Pages principales du site
+
+✅ Page d’accueil (Landing page premium)
+
+Présentation claire de l’entreprise
+
+Slider ou bannière professionnelle
+
+Sections Services / À propos / Contact rapide
+
+Icônes illustratives modernes
+
+Boutons CTA (WhatsApp, Devis, Contact)
+
+✅ Page Services
+
+Liste de services avec icônes et courtes descriptions
+
+Chaque service doit rediriger vers une page individuelle détaillée
+
+Pages détaillées avec :
+
+Explications complètes
+
+Images professionnelles
+
+Bouton de demande de devis ou contact
+
+✅ Page À propos
+
+Vision, missions, valeurs
+
+Équipe ou expérience
+
+✅ Page Contact
+
+Formulaire complet avec pièces jointes (si possible)
+
+Intégration Google Map (optionnel)
+
+Bouton WhatsApp direct
+
+✅ Page Blog / Actualités (optionnelle mais activable plus tard)
+
+✅ Page Devis
+
+Formulaire intelligent
+
+Gestion par l’administrateur
+
+✅ Espace FAQ (si besoin)
+
+🔰 3. Contact direct WhatsApp (obligatoire)
+
+Ajouter un bouton flottant ou fixe sur tout le site avec redirection vers WhatsApp :
+
+➡ +229 95 79 23 29
+➡ +229 91 14 24 78
+
+🔰 4. Fonctionnalités avancées
+
+✅ Mode clair/sombre avec bouton thème visible
+✅ Icônes professionnelles (Font Awesome, Bootstrap Icons ou autre)
+✅ Chargement rapide (optimisation SEO + performance)
+✅ Design responsive (ordinateur + tablette + mobile)
+✅ Images professionnelles et libres de droits
+✅ Effets d’animations modernes (sans excès)
+
+🔰 5. Zone Administrateur (Back-office)
+
+L’administrateur doit pouvoir :
+
+✔️ Consulter tous les messages reçus
+✔️ Gérer les demandes de devis
+✔️ Ajouter/modifier/supprimer des services
+✔️ Ajouter des images ou descriptions détaillées
+✔️ Ajouter d’autres fonctionnalités plus tard
+✔️ Gérer et personnaliser les pages
+✔️ Voir les contacts WhatsApp générés
+
+🔰 6. Gestion automatique et sécurité
+
+✔️ Base de données structurée
+✔️ Messages sauvegardés automatiquement
+✔️ Notifications (mail ou tableau de bord)
+✔️ Possibilité d’évoluer vers un système client (espace membre)
+
+🔰 7. Objectif final
+
+Le site doit être :
+
+Professionnel, puissant, rapide
+
+Orienté conversion et acquisition de clients
+
+Facile à gérer et à faire évoluer
+
+Avec un tableau de bord complet et sécurisé
+
+Adapté aux entreprises et particuliers
+
+✅ Transforme ce prompt en :
+👉 Un site performant avec toutes les fonctionnalités mentionnées.
+Ne pose pas de questions supplémentaires — fais le meilleur rendu directement.
