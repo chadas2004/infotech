@@ -2,59 +2,31 @@ import { HeroSection } from "@/components/HeroSection";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Code, Shield, Server, Cloud, Database, Network, Smartphone, Headphones } from "lucide-react";
 import techBg from "@assets/generated_images/Abstract_technology_network_background_18e1ac25.png";
+import { useQuery } from "@tanstack/react-query";
+import type { Service } from "@shared/schema";
+
+const iconMap: Record<string, any> = {
+  "developpement-web": Code,
+  "cybersecurite": Shield,
+  "infrastructure": Server,
+  "cloud": Cloud,
+  "base-de-donnees": Database,
+  "reseaux": Network,
+  "applications-mobiles": Smartphone,
+  "support": Headphones,
+};
 
 export default function Services() {
-  //todo: remove mock functionality - services data
-  const services = [
-    {
-      title: "Développement Web",
-      description: "Sites web modernes, applications web et e-commerce sur mesure pour votre entreprise.",
-      icon: Code,
-      href: "/services/developpement-web",
-    },
-    {
-      title: "Cybersécurité",
-      description: "Audit de sécurité, protection contre les menaces et formation à la sécurité informatique.",
-      icon: Shield,
-      href: "/services/cybersecurite",
-    },
-    {
-      title: "Infrastructure IT",
-      description: "Installation et maintenance de réseaux professionnels, serveurs et systèmes.",
-      icon: Server,
-      href: "/services/infrastructure",
-    },
-    {
-      title: "Solutions Cloud",
-      description: "Migration cloud, stockage sécurisé et gestion de vos données dans le cloud.",
-      icon: Cloud,
-      href: "/services/cloud",
-    },
-    {
-      title: "Gestion de Bases de Données",
-      description: "Conception, optimisation et maintenance de bases de données performantes.",
-      icon: Database,
-      href: "/services/base-de-donnees",
-    },
-    {
-      title: "Réseaux & Télécommunications",
-      description: "Configuration réseau, VPN, et solutions de télécommunications professionnelles.",
-      icon: Network,
-      href: "/services/reseaux",
-    },
-    {
-      title: "Applications Mobiles",
-      description: "Développement d'applications mobiles iOS et Android natives et hybrides.",
-      icon: Smartphone,
-      href: "/services/applications-mobiles",
-    },
-    {
-      title: "Support & Maintenance",
-      description: "Support technique 24/7 et maintenance préventive de vos systèmes IT.",
-      icon: Headphones,
-      href: "/services/support",
-    },
-  ];
+  const { data: servicesData, isLoading } = useQuery<Service[]>({
+    queryKey: ["/api/services"],
+  });
+
+  const services = servicesData?.map((service) => ({
+    title: service.title,
+    description: service.description,
+    icon: iconMap[service.slug] || Code,
+    href: `/services/${service.slug}`,
+  })) || [];
 
   return (
     <div>
@@ -77,11 +49,22 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service) => (
-              <ServiceCard key={service.title} {...service} />
-            ))}
-          </div>
+          {isLoading ? (
+            <div className="text-center py-12">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4" />
+              <p className="text-muted-foreground">Chargement des services...</p>
+            </div>
+          ) : services.length === 0 ? (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground">Aucun service disponible pour le moment.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {services.map((service) => (
+                <ServiceCard key={service.title} {...service} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -2,10 +2,27 @@ import { HeroSection } from "@/components/HeroSection";
 import { ServiceCard } from "@/components/ServiceCard";
 import { StatsSection } from "@/components/StatsSection";
 import { CTASection } from "@/components/CTASection";
-import { Code, Shield, Server, Cloud, Users, CheckCircle } from "lucide-react";
+import { Code, Shield, Server, Cloud, Database, Network, Smartphone, Headphones, CheckCircle } from "lucide-react";
 import heroImage from "@assets/generated_images/Professional_African_IT_office_workspace_52bd0b56.png";
+import { useQuery } from "@tanstack/react-query";
+import type { Service } from "@shared/schema";
+
+const iconMap: Record<string, any> = {
+  "developpement-web": Code,
+  "cybersecurite": Shield,
+  "infrastructure": Server,
+  "cloud": Cloud,
+  "base-de-donnees": Database,
+  "reseaux": Network,
+  "applications-mobiles": Smartphone,
+  "support": Headphones,
+};
 
 export default function Home() {
+  const { data: servicesData } = useQuery<Service[]>({
+    queryKey: ["/api/services"],
+  });
+
   //todo: remove mock functionality - stats data
   const stats = [
     { value: "100+", label: "Projets Réalisés" },
@@ -14,33 +31,12 @@ export default function Home() {
     { value: "24/7", label: "Support Disponible" },
   ];
 
-  //todo: remove mock functionality - services data
-  const services = [
-    {
-      title: "Développement Web",
-      description: "Sites web modernes et applications sur mesure pour votre entreprise.",
-      icon: Code,
-      href: "/services/developpement-web",
-    },
-    {
-      title: "Cybersécurité",
-      description: "Protection complète de vos systèmes et données sensibles.",
-      icon: Shield,
-      href: "/services/cybersecurite",
-    },
-    {
-      title: "Infrastructure IT",
-      description: "Installation et maintenance de réseaux professionnels.",
-      icon: Server,
-      href: "/services/infrastructure",
-    },
-    {
-      title: "Solutions Cloud",
-      description: "Migration et gestion de vos données dans le cloud.",
-      icon: Cloud,
-      href: "/services/cloud",
-    },
-  ];
+  const services = servicesData?.slice(0, 4).map((service) => ({
+    title: service.title,
+    description: service.description,
+    icon: iconMap[service.slug] || Code,
+    href: `/services/${service.slug}`,
+  })) || [];
 
   //todo: remove mock functionality - features data
   const features = [

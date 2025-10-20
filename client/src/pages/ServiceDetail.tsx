@@ -2,15 +2,33 @@ import { useRoute, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle, ArrowLeft } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import type { Service } from "@shared/schema";
 import serverImg from "@assets/generated_images/Professional_server_room_infrastructure_25f6e388.png";
 import securityImg from "@assets/generated_images/Cybersecurity_protection_illustration_4b41f1b8.png";
 import cloudImg from "@assets/generated_images/Cloud_and_web_development_a76d843d.png";
 
+const imageMap: Record<string, string> = {
+  "developpement-web": cloudImg,
+  "cybersecurite": securityImg,
+  "infrastructure": serverImg,
+  "cloud": cloudImg,
+  "base-de-donnees": serverImg,
+  "reseaux": serverImg,
+  "applications-mobiles": cloudImg,
+  "support": securityImg,
+};
+
 export default function ServiceDetail() {
   const [, params] = useRoute("/services/:slug");
   
-  //todo: remove mock functionality - service details data
-  const serviceDetails: Record<string, any> = {
+  const { data: service, isLoading } = useQuery<Service>({
+    queryKey: ["/api/services", params?.slug],
+    enabled: !!params?.slug,
+  });
+
+  // Fallback pour les anciennes données mockées (pour compatibilité)
+  const mockServiceDetails: Record<string, any> = {
     "developpement-web": {
       title: "Développement Web",
       description: "Création de sites web et applications web modernes, performants et sécurisés",
@@ -81,7 +99,16 @@ export default function ServiceDetail() {
     },
   };
 
-  const service = params?.slug ? serviceDetails[params.slug] : null;
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4" />
+          <p className="text-muted-foreground">Chargement du service...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!service) {
     return (
@@ -96,6 +123,9 @@ export default function ServiceDetail() {
       </div>
     );
   }
+
+  const serviceImage = service.imageUrl || imageMap[service.slug] || cloudImg;
+  const serviceFeatures = Array.isArray(service.features) ? service.features : [];
 
   return (
     <div>
@@ -117,16 +147,16 @@ export default function ServiceDetail() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
             <div>
               <img
-                src={service.image}
+                src={serviceImage}
                 alt={service.title}
                 className="rounded-lg shadow-lg w-full"
               />
             </div>
             <div>
               <h2 className="text-3xl font-bold mb-6">Ce que nous offrons</h2>
-              <p className="text-lg text-muted-foreground mb-8">{service.details}</p>
+              <p className="text-lg text-muted-foreground mb-8 whitespace-pre-wrap">{service.details}</p>
               <div className="space-y-3">
-                {service.features.map((feature: string, index: number) => (
+                {serviceFeatures.map((feature: string, index: number) => (
                   <div key={index} className="flex items-start gap-3">
                     <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                     <span>{feature}</span>
