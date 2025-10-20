@@ -7,8 +7,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { FileText } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Quote() {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
@@ -34,8 +36,8 @@ export default function Quote() {
       }
 
       toast({
-        title: "Demande envoyée !",
-        description: "Nous étudions votre demande et vous répondrons sous 24h.",
+        title: t("quote.form.success"),
+        description: t("quote.form.success.desc"),
       });
       setFormData({
         name: "",
@@ -48,8 +50,8 @@ export default function Quote() {
       });
     } catch (error) {
       toast({
-        title: "Erreur",
-        description: "Impossible d'envoyer la demande. Veuillez réessayer.",
+        title: t("quote.form.error"),
+        description: t("quote.form.error.desc"),
         variant: "destructive",
       });
     }
@@ -62,9 +64,9 @@ export default function Quote() {
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
             <FileText className="h-8 w-8 text-primary" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Demander un Devis</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">{t("quote.hero.title")}</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Obtenez un devis gratuit et personnalisé pour votre projet
+            {t("quote.hero.subtitle")}
           </p>
         </div>
       </div>
@@ -73,16 +75,13 @@ export default function Quote() {
         <div className="container mx-auto px-6 max-w-3xl">
           <Card>
             <CardHeader>
-              <CardTitle>Informations sur votre projet</CardTitle>
-              <CardDescription>
-                Remplissez le formulaire ci-dessous pour recevoir un devis détaillé adapté à vos besoins
-              </CardDescription>
+              <CardTitle>{t("quote.form.title")}</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="quote-name">Nom complet *</Label>
+                    <Label htmlFor="quote-name">{t("quote.form.name")} *</Label>
                     <Input
                       id="quote-name"
                       value={formData.name}
@@ -92,7 +91,7 @@ export default function Quote() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="quote-company">Entreprise</Label>
+                    <Label htmlFor="quote-company">{t("quote.form.company")}</Label>
                     <Input
                       id="quote-company"
                       value={formData.company}
@@ -104,7 +103,7 @@ export default function Quote() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="quote-email">Email *</Label>
+                    <Label htmlFor="quote-email">{t("quote.form.email")} *</Label>
                     <Input
                       id="quote-email"
                       type="email"
@@ -115,7 +114,7 @@ export default function Quote() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="quote-phone">Téléphone *</Label>
+                    <Label htmlFor="quote-phone">{t("quote.form.phone")} *</Label>
                     <Input
                       id="quote-phone"
                       type="tel"
@@ -128,37 +127,33 @@ export default function Quote() {
                 </div>
 
                 <div>
-                  <Label htmlFor="quote-service">Service souhaité *</Label>
+                  <Label htmlFor="quote-service">{t("quote.form.service")} *</Label>
                   <Select
                     value={formData.service}
                     onValueChange={(value) => setFormData({ ...formData, service: value })}
                     required
                   >
                     <SelectTrigger id="quote-service" data-testid="select-quote-service">
-                      <SelectValue placeholder="Sélectionnez un service" />
+                      <SelectValue placeholder={t("quote.form.service.select")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="developpement-web">Développement Web</SelectItem>
-                      <SelectItem value="cybersecurite">Cybersécurité</SelectItem>
-                      <SelectItem value="infrastructure">Infrastructure IT</SelectItem>
-                      <SelectItem value="cloud">Solutions Cloud</SelectItem>
-                      <SelectItem value="base-de-donnees">Gestion de Bases de Données</SelectItem>
-                      <SelectItem value="reseaux">Réseaux & Télécommunications</SelectItem>
-                      <SelectItem value="applications-mobiles">Applications Mobiles</SelectItem>
-                      <SelectItem value="support">Support & Maintenance</SelectItem>
+                      <SelectItem value="developpement-web">{t("services.web")}</SelectItem>
+                      <SelectItem value="cybersecurite">{t("services.security")}</SelectItem>
+                      <SelectItem value="infrastructure">{t("services.infrastructure")}</SelectItem>
+                      <SelectItem value="cloud">{t("services.cloud")}</SelectItem>
                       <SelectItem value="autre">Autre</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div>
-                  <Label htmlFor="quote-budget">Budget estimé</Label>
+                  <Label htmlFor="quote-budget">{t("quote.form.budget")}</Label>
                   <Select
                     value={formData.budget}
                     onValueChange={(value) => setFormData({ ...formData, budget: value })}
                   >
                     <SelectTrigger id="quote-budget" data-testid="select-quote-budget">
-                      <SelectValue placeholder="Sélectionnez une fourchette" />
+                      <SelectValue placeholder={t("quote.form.service.select")} />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="small">Moins de 500 000 FCFA</SelectItem>
@@ -171,11 +166,10 @@ export default function Quote() {
                 </div>
 
                 <div>
-                  <Label htmlFor="quote-description">Description du projet *</Label>
+                  <Label htmlFor="quote-description">{t("quote.form.description")} *</Label>
                   <Textarea
                     id="quote-description"
                     rows={6}
-                    placeholder="Décrivez votre projet, vos besoins et vos objectifs..."
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     required
@@ -183,16 +177,9 @@ export default function Quote() {
                   />
                 </div>
 
-                <div className="bg-muted p-4 rounded-lg">
-                  <p className="text-sm text-muted-foreground">
-                    * Champs obligatoires. Nous traiterons votre demande dans les plus brefs délais 
-                    et vous contacterons pour discuter de votre projet en détail.
-                  </p>
-                </div>
-
                 <Button type="submit" size="lg" className="w-full" data-testid="button-submit-quote">
                   <FileText className="mr-2 h-5 w-5" />
-                  Envoyer ma demande de devis
+                  {t("quote.form.submit")}
                 </Button>
               </form>
             </CardContent>

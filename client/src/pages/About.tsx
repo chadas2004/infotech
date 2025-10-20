@@ -2,37 +2,39 @@ import { HeroSection } from "@/components/HeroSection";
 import { Card, CardContent } from "@/components/ui/card";
 import { Target, Eye, Heart, Users } from "lucide-react";
 import teamImage from "@assets/generated_images/IT_team_collaboration_meeting_24d2e045.png";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function About() {
-  //todo: remove mock functionality - values data
+  const { t } = useLanguage();
+  
   const values = [
     {
       icon: Target,
-      title: "Excellence",
-      description: "Nous visons l'excellence dans chaque projet, en fournissant des solutions de la plus haute qualité.",
+      title: t("about.values.excellence"),
+      description: t("about.values.excellence.desc"),
     },
     {
       icon: Heart,
-      title: "Engagement",
-      description: "Nous nous engageons pleinement envers la réussite de nos clients et la satisfaction de leurs besoins.",
+      title: t("about.values.commitment"),
+      description: t("about.values.commitment.desc"),
     },
     {
       icon: Users,
-      title: "Collaboration",
-      description: "Nous travaillons en étroite collaboration avec nos clients pour créer des solutions sur mesure.",
+      title: t("about.values.integrity"),
+      description: t("about.values.integrity.desc"),
     },
     {
       icon: Eye,
-      title: "Innovation",
-      description: "Nous restons à la pointe de la technologie pour offrir des solutions innovantes et modernes.",
+      title: t("about.values.innovation"),
+      description: t("about.values.innovation.desc"),
     },
   ];
 
   return (
     <div>
       <HeroSection
-        title="À Propos de Nous"
-        subtitle="Votre partenaire de confiance pour la transformation digitale en Afrique"
+        title={t("about.hero.title")}
+        subtitle={t("about.hero.subtitle")}
         backgroundImage={teamImage}
         showCTA={false}
       />
@@ -41,20 +43,9 @@ export default function About() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Notre Mission</h2>
-              <p className="text-lg text-muted-foreground mb-4">
-                Africa Infotech Innovation est né de la volonté de démocratiser l'accès aux 
-                technologies de pointe en Afrique. Nous croyons que chaque entreprise, quelle 
-                que soit sa taille, mérite des solutions IT professionnelles et performantes.
-              </p>
-              <p className="text-lg text-muted-foreground mb-4">
-                Notre mission est d'accompagner les entreprises africaines dans leur transformation 
-                digitale en leur fournissant des solutions innovantes, sécurisées et adaptées à 
-                leurs besoins spécifiques.
-              </p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">{t("about.mission.title")}</h2>
               <p className="text-lg text-muted-foreground">
-                Avec une équipe d'experts passionnés et certifiés, nous combinons expertise 
-                technique locale et standards internationaux pour offrir un service d'excellence.
+                {t("about.mission.content")}
               </p>
             </div>
             <div>
@@ -67,21 +58,18 @@ export default function About() {
           </div>
 
           <div className="mb-20">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Notre Vision</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">{t("about.vision.title")}</h2>
             <Card className="bg-primary text-primary-foreground">
               <CardContent className="p-8 text-center">
                 <p className="text-xl leading-relaxed">
-                  Devenir le leader des solutions IT en Afrique de l'Ouest, reconnu pour notre 
-                  excellence technique, notre innovation constante et notre engagement envers la 
-                  réussite de nos clients. Nous visons à être le partenaire de choix pour toute 
-                  entreprise cherchant à se moderniser et à prospérer dans l'ère numérique.
+                  {t("about.vision.content")}
                 </p>
               </CardContent>
             </Card>
           </div>
 
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Nos Valeurs</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">{t("about.values.title")}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {values.map((value) => (
                 <Card key={value.title} className="hover-elevate transition-all">

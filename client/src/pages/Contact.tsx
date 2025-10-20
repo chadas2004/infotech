@@ -6,8 +6,10 @@ import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Contact() {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
@@ -31,14 +33,14 @@ export default function Contact() {
       }
 
       toast({
-        title: "Message envoyé !",
-        description: "Nous vous répondrons dans les plus brefs délais.",
+        title: t("contact.form.success"),
+        description: t("contact.form.success.desc"),
       });
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (error) {
       toast({
-        title: "Erreur",
-        description: "Impossible d'envoyer le message. Veuillez réessayer.",
+        title: t("contact.form.error"),
+        description: t("contact.form.error.desc"),
         variant: "destructive",
       });
     }
@@ -55,9 +57,9 @@ export default function Contact() {
     <div>
       <div className="bg-card border-b py-12">
         <div className="container mx-auto px-6 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Contactez-Nous</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">{t("contact.hero.title")}</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Notre équipe est à votre disposition pour répondre à toutes vos questions
+            {t("contact.hero.subtitle")}
           </p>
         </div>
       </div>
@@ -70,8 +72,7 @@ export default function Contact() {
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                   <Phone className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle>Téléphone</CardTitle>
-                <CardDescription>Appelez-nous directement</CardDescription>
+                <CardTitle>{t("contact.info.phone")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="mb-2">+229 95 79 23 29</p>
@@ -92,14 +93,10 @@ export default function Contact() {
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                   <Mail className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle>Email</CardTitle>
-                <CardDescription>Écrivez-nous un message</CardDescription>
+                <CardTitle>{t("contact.info.email")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="mb-2">contact@africainfotech.com</p>
-                <p className="text-sm text-muted-foreground">
-                  Réponse sous 24h
-                </p>
               </CardContent>
             </Card>
 
@@ -108,14 +105,10 @@ export default function Contact() {
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                   <MapPin className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle>Adresse</CardTitle>
-                <CardDescription>Venez nous rendre visite</CardDescription>
+                <CardTitle>{t("contact.info.address")}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="mb-2">Bénin</p>
-                <p className="text-sm text-muted-foreground">
-                  Afrique de l'Ouest
-                </p>
+                <p>{t("contact.location")}</p>
               </CardContent>
             </Card>
           </div>
@@ -123,15 +116,12 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <Card>
               <CardHeader>
-                <CardTitle>Envoyez-nous un message</CardTitle>
-                <CardDescription>
-                  Remplissez le formulaire ci-dessous et nous vous répondrons rapidement
-                </CardDescription>
+                <CardTitle>{t("contact.form.title")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <Label htmlFor="name">Nom complet</Label>
+                    <Label htmlFor="name">{t("contact.form.name")}</Label>
                     <Input
                       id="name"
                       value={formData.name}
@@ -141,7 +131,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">{t("contact.form.email")}</Label>
                     <Input
                       id="email"
                       type="email"
@@ -152,7 +142,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="phone">Téléphone</Label>
+                    <Label htmlFor="phone">{t("contact.form.phone")}</Label>
                     <Input
                       id="phone"
                       type="tel"
@@ -172,7 +162,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="message">Message</Label>
+                    <Label htmlFor="message">{t("contact.form.message")}</Label>
                     <Textarea
                       id="message"
                       rows={5}
@@ -183,7 +173,7 @@ export default function Contact() {
                     />
                   </div>
                   <Button type="submit" className="w-full" data-testid="button-submit-contact">
-                    Envoyer le message
+                    {t("contact.form.submit")}
                   </Button>
                 </form>
               </CardContent>
@@ -192,23 +182,10 @@ export default function Contact() {
             <div>
               <Card className="mb-6">
                 <CardHeader>
-                  <CardTitle>Horaires d'ouverture</CardTitle>
+                  <CardTitle>{t("contact.info.hours")}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Lundi - Vendredi</span>
-                      <span className="font-medium">8h00 - 18h00</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Samedi</span>
-                      <span className="font-medium">9h00 - 14h00</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Dimanche</span>
-                      <span className="font-medium">Fermé</span>
-                    </div>
-                  </div>
+                  <p className="text-muted-foreground">{t("contact.info.hours.value")}</p>
                 </CardContent>
               </Card>
 

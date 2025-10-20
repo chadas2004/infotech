@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { Service } from "@shared/schema";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const iconMap: Record<string, any> = {
   "developpement-web": Code,
@@ -19,6 +20,7 @@ const iconMap: Record<string, any> = {
 };
 
 export default function Services() {
+  const { t } = useLanguage();
   const { data: servicesData, isLoading } = useQuery<Service[]>({
     queryKey: ["/api/services"],
   });
@@ -33,8 +35,8 @@ export default function Services() {
   return (
     <div>
       <HeroSection
-        title="Nos Services Informatiques"
-        subtitle="Des solutions complètes et personnalisées pour répondre à tous vos besoins technologiques"
+        title={t("services.hero.title")}
+        subtitle={t("services.hero.subtitle")}
         backgroundImage={techBg}
         showCTA={false}
       />
@@ -44,11 +46,10 @@ export default function Services() {
           <FadeIn>
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Une Gamme Complète de Services IT
+                {t("home.services.title")}
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                De la conception à la maintenance, nous vous accompagnons à chaque étape 
-                de votre transformation digitale avec des solutions adaptées à vos besoins.
+                {t("home.services.subtitle")}
               </p>
             </div>
           </FadeIn>
@@ -56,11 +57,11 @@ export default function Services() {
           {isLoading ? (
             <div className="text-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4" />
-              <p className="text-muted-foreground">Chargement des services...</p>
+              <p className="text-muted-foreground">{t("common.loading")}</p>
             </div>
           ) : services.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-muted-foreground">Aucun service disponible pour le moment.</p>
+              <p className="text-muted-foreground">{t("common.error")}</p>
             </div>
           ) : (
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
