@@ -1,0 +1,101 @@
+import { Link, useLocation } from "wouter";
+import { Moon, Sun, Menu, X } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
+
+export function Header() {
+  const { theme, toggleTheme } = useTheme();
+  const [location] = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { href: "/", label: "Accueil" },
+    { href: "/services", label: "Services" },
+    { href: "/a-propos", label: "À Propos" },
+    { href: "/contact", label: "Contact" },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto px-6 h-16 flex items-center justify-between">
+        <Link href="/" data-testid="link-home">
+          <div className="flex items-center space-x-2">
+            <div className="w-10 h-10 bg-primary rounded-md flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-xl">AI</span>
+            </div>
+            <span className="font-bold text-lg hidden sm:inline">Africa Infotech Innovation</span>
+          </div>
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-6">
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} data-testid={`link-${link.label.toLowerCase().replace(/\s/g, '-')}`}>
+              <span
+                className={`text-sm font-medium transition-colors hover-elevate px-3 py-2 rounded-md ${
+                  location === link.href ? "text-foreground" : "text-muted-foreground"
+                }`}
+              >
+                {link.label}
+              </span>
+            </Link>
+          ))}
+          <Link href="/devis" data-testid="link-devis">
+            <Button size="sm" data-testid="button-devis-header">Demander un Devis</Button>
+          </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            data-testid="button-theme-toggle"
+          >
+            {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+          </Button>
+        </nav>
+
+        <div className="flex md:hidden items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            data-testid="button-theme-toggle-mobile"
+          >
+            {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            data-testid="button-mobile-menu"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t bg-background">
+          <nav className="container mx-auto px-6 py-4 flex flex-col gap-2">
+            {navLinks.map((link) => (
+              <Link key={link.href} href={link.href}>
+                <Button
+                  variant={location === link.href ? "secondary" : "ghost"}
+                  className="w-full justify-start"
+                  onClick={() => setMobileMenuOpen(false)}
+                  data-testid={`button-mobile-${link.label.toLowerCase().replace(/\s/g, '-')}`}
+                >
+                  {link.label}
+                </Button>
+              </Link>
+            ))}
+            <Link href="/devis">
+              <Button className="w-full" onClick={() => setMobileMenuOpen(false)} data-testid="button-mobile-devis">
+                Demander un Devis
+              </Button>
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
