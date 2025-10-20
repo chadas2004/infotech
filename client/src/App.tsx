@@ -16,6 +16,7 @@ import Quote from "@/pages/Quote";
 import Dashboard from "@/pages/admin/Dashboard";
 import Messages from "@/pages/admin/Messages";
 import Quotes from "@/pages/admin/Quotes";
+import AdminServices from "@/pages/admin/Services";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/admin" component={Dashboard} />
       <Route path="/admin/messages" component={Messages} />
       <Route path="/admin/quotes" component={Quotes} />
+      <Route path="/admin/services" component={AdminServices} />
       <Route component={NotFound} />
     </Switch>
   );
