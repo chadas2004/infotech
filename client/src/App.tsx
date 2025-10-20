@@ -13,6 +13,7 @@ import ServiceDetail from "@/pages/ServiceDetail";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import Quote from "@/pages/Quote";
+import Login from "@/pages/Login";
 import Dashboard from "@/pages/admin/Dashboard";
 import Messages from "@/pages/admin/Messages";
 import Quotes from "@/pages/admin/Quotes";
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/a-propos" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/devis" component={Quote} />
+      <Route path="/login" component={Login} />
       <Route path="/admin" component={Dashboard} />
       <Route path="/admin/messages" component={Messages} />
       <Route path="/admin/quotes" component={Quotes} />

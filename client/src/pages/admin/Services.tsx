@@ -44,7 +44,7 @@ export default function Services() {
         variant: "destructive",
       });
       setTimeout(() => {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
       }, 500);
     }
   }, [isAuthenticated, isLoading, toast]);
@@ -64,7 +64,7 @@ export default function Services() {
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
         return;
       }
       toast({
@@ -91,7 +91,7 @@ export default function Services() {
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
         return;
       }
       toast({
@@ -115,7 +115,7 @@ export default function Services() {
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
         return;
       }
       toast({

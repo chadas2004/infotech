@@ -34,7 +34,7 @@ export default function Dashboard() {
         variant: "destructive",
       });
       setTimeout(() => {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
       }, 500);
       return;
     }
@@ -62,7 +62,14 @@ export default function Dashboard() {
           <h1 className="text-3xl font-bold mb-2">Tableau de Bord</h1>
           <p className="text-muted-foreground">Bienvenue dans l'espace d'administration</p>
         </div>
-        <Button variant="outline" onClick={() => window.location.href = "/api/logout"} data-testid="button-logout">
+        <Button 
+          variant="outline" 
+          onClick={async () => {
+            await fetch("/api/admin/logout", { method: "POST" });
+            window.location.href = "/login";
+          }} 
+          data-testid="button-logout"
+        >
           Se déconnecter
         </Button>
       </div>

@@ -28,7 +28,7 @@ export default function Quotes() {
         variant: "destructive",
       });
       setTimeout(() => {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
       }, 500);
     }
   }, [isAuthenticated, isLoading, toast]);
@@ -46,7 +46,7 @@ export default function Quotes() {
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
         return;
       }
       toast({
@@ -66,7 +66,7 @@ export default function Quotes() {
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
       }
     },
   });
@@ -84,7 +84,7 @@ export default function Quotes() {
     },
     onError: (error) => {
       if (isUnauthorizedError(error as Error)) {
-        window.location.href = "/api/login";
+        window.location.href = "/login";
         return;
       }
       toast({
