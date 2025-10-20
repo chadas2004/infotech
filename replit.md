@@ -16,7 +16,7 @@ Preferred communication style: Simple, everyday language.
 
 **Framework**: React with TypeScript using Vite as the build tool and development server.
 
-**Routing**: Client-side routing implemented with Wouter, a lightweight React router. The application follows a page-based structure with routes for public pages (Home, Services, About, Contact, Quote) and protected admin routes (Dashboard, Messages, Quotes, Services management).
+**Routing**: Client-side routing implemented with Wouter, a lightweight React router. The application follows a page-based structure with routes for public pages (Home, Services, About, Team, Contact, Quote) and protected admin routes (Dashboard, Messages, Quotes, Services management, Team management).
 
 **UI Component System**: Built on shadcn/ui with Radix UI primitives, providing a comprehensive set of accessible, customizable components. The design system uses the "new-york" style variant with Tailwind CSS for styling.
 
@@ -43,6 +43,7 @@ Preferred communication style: Simple, everyday language.
 - `/api/contact` - Public contact form submissions
 - `/api/quotes` - Quote request submissions
 - `/api/services` - Service listings (public and admin endpoints)
+- `/api/team` - Team member listings (public and admin endpoints)
 
 **Authentication**: Local username/password authentication using passport-local strategy. Session-based authentication with PostgreSQL session storage. Protected admin routes use `isAdmin` middleware.
 
@@ -77,6 +78,7 @@ Preferred communication style: Simple, everyday language.
 - `contactMessages` - Contact form submissions with read tracking
 - `quoteRequests` - Quote requests with status management
 - `services` - Service catalog with slug-based routing, active/inactive status
+- `teamMembers` - Team member profiles with name, role, bio, social links (email, LinkedIn, Twitter), image URL, order field for custom sorting, and active/inactive status
 
 **Data Validation**: Drizzle-zod integration generates TypeScript types and Zod schemas from database schema, ensuring end-to-end type safety from database to API to frontend.
 
@@ -138,3 +140,16 @@ Preferred communication style: Simple, everyday language.
 - Admin credentials: username `infotech2025`, password `infotech2025`
 - All admin routes now protected with `isAdmin` middleware instead of `isAuthenticated`
 - Login/logout flow updated to use `/api/admin/login` and `/api/admin/logout` endpoints
+
+**Team Members Feature** (October 2025):
+- Created `teamMembers` table with comprehensive member profiles
+- Added public team page at `/equipe` displaying active team members with animations
+- Built complete CRUD admin interface at `/admin/team` for managing team members
+- Team members include: name, role, bio, profile image, social links (email, LinkedIn, Twitter)
+- Custom sorting via `order` field (lower numbers appear first)
+- Active/inactive toggle for controlling visibility on public page
+- Integrated team statistics in admin dashboard showing total and active member counts
+- Added "Équipe" link in main navigation between "À Propos" and "Contact"
+- Public page uses StaggerContainer animations for smooth entry effects
+- Admin page features dialog-based forms for adding/editing members
+- Full validation using Zod schemas with required fields (name, role, bio) and optional fields (image, social links)

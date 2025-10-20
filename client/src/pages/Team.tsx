@@ -55,8 +55,8 @@ export default function Team() {
           ) : (
             <StaggerContainer>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {members.map((member: any, index: number) => (
-                  <StaggerItem key={member.id} index={index}>
+                {members.map((member: any) => (
+                  <StaggerItem key={member.id}>
                     <Card className="h-full hover-elevate active-elevate-2 transition-all duration-300" data-testid={`card-member-${member.id}`}>
                       <CardContent className="p-6">
                         <div className="text-center">
