@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin } from "lucide-react";
+import logo from "@assets/Africa_Infotech_Innovation_logo_d714841a_1760976200471.png";
 
 export function Footer() {
   return (
@@ -7,11 +8,13 @@ export function Footer() {
       <div className="container mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-md flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">AI</span>
-              </div>
-              <span className="font-bold text-lg">Africa Infotech</span>
+            <div className="flex items-center space-x-3 mb-4">
+              <img 
+                src={logo} 
+                alt="Africa Infotech Innovation" 
+                className="w-10 h-10 object-contain"
+              />
+              <span className="font-bold text-lg">Africa Infotech Innovation</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Solutions informatiques professionnelles pour votre entreprise en Afrique.

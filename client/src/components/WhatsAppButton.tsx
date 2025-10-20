@@ -13,12 +13,12 @@ export function WhatsAppButton() {
   return (
     <Button
       onClick={handleClick}
-      className="fixed bottom-6 right-6 z-50 rounded-full w-14 h-14 shadow-lg"
+      className="fixed bottom-8 right-8 z-50 rounded-full w-16 h-16 shadow-2xl hover:scale-110 transition-transform"
       style={{ backgroundColor: "#25D366" }}
       size="icon"
       data-testid="button-whatsapp-float"
     >
-      <MessageCircle className="h-6 w-6 text-white" />
+      <MessageCircle className="h-7 w-7 text-white" />
     </Button>
   );
 }
