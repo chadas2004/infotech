@@ -6,6 +6,9 @@ import { Code, Shield, Server, Cloud, Database, Network, Smartphone, Headphones,
 import heroImage from "@assets/generated_images/Professional_African_IT_office_workspace_52bd0b56.png";
 import { useQuery } from "@tanstack/react-query";
 import type { Service } from "@shared/schema";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
+import { AnimatedImage } from "@/components/animations/AnimatedImage";
 
 const iconMap: Record<string, any> = {
   "developpement-web": Code,
@@ -60,47 +63,55 @@ export default function Home() {
 
       <section className="py-20">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Nos Services</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Des solutions complètes pour répondre à tous vos besoins informatiques
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <FadeIn>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">Nos Services</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Des solutions complètes pour répondre à tous vos besoins informatiques
+              </p>
+            </div>
+          </FadeIn>
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service) => (
-              <ServiceCard key={service.title} {...service} />
+              <StaggerItem key={service.title}>
+                <ServiceCard {...service} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
       <section className="bg-card py-20">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Pourquoi Choisir Africa Infotech Innovation ?
-              </h2>
-              <p className="text-lg text-muted-foreground mb-8">
-                Nous combinons expertise technique, innovation et service client exceptionnel pour 
-                transformer vos défis IT en opportunités de croissance.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {features.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3">
-                    <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-                    <span className="text-sm">{feature}</span>
-                  </div>
-                ))}
+            <FadeIn direction="right">
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  Pourquoi Choisir Africa Infotech Innovation ?
+                </h2>
+                <p className="text-lg text-muted-foreground mb-8">
+                  Nous combinons expertise technique, innovation et service client exceptionnel pour 
+                  transformer vos défis IT en opportunités de croissance.
+                </p>
+                <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {features.map((feature) => (
+                    <StaggerItem key={feature}>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <span className="text-sm">{feature}</span>
+                      </div>
+                    </StaggerItem>
+                  ))}
+                </StaggerContainer>
               </div>
-            </div>
-            <div className="relative">
-              <img
+            </FadeIn>
+            <FadeIn direction="left" delay={0.2}>
+              <AnimatedImage
                 src={heroImage}
                 alt="Notre équipe"
-                className="rounded-lg shadow-lg w-full"
+                className="rounded-lg shadow-lg"
               />
-            </div>
+            </FadeIn>
           </div>
         </div>
       </section>
