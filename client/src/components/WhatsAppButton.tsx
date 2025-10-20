@@ -13,8 +13,16 @@ export function WhatsAppButton() {
   return (
     <Button
       onClick={handleClick}
-      className="fixed bottom-8 right-8 z-50 rounded-full w-16 h-16 shadow-2xl hover:scale-110 transition-transform"
-      style={{ backgroundColor: "#25D366" }}
+      className="rounded-full shadow-2xl hover:scale-110 transition-transform"
+      style={{ 
+        position: "fixed",
+        bottom: "32px",
+        right: "32px",
+        width: "64px",
+        height: "64px",
+        backgroundColor: "#25D366",
+        zIndex: 50
+      }}
       size="icon"
       data-testid="button-whatsapp-float"
     >
