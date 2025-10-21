@@ -6,7 +6,7 @@ import session from "express-session";
 import type { Express, RequestHandler } from "express";
 import memoize from "memoizee";
 import MySQLStoreFactory from "express-mysql-session";
-import mysql from "mysql2/promise";
+import mysql from "mysql2";
 import { storage } from "./storage";
 
 if (!process.env.REPLIT_DOMAINS) {
@@ -25,7 +25,7 @@ const getOidcConfig = memoize(
 
 export function getSession() {
   const sessionTtl = 7 * 24 * 60 * 60 * 1000; // 1 week
-  const MySQLStore = MySQLStoreFactory(session);
+  const MySQLStore = MySQLStoreFactory(session as any);
   
   // Create MySQL connection pool
   const options = {
@@ -42,7 +42,7 @@ export function getSession() {
   };
   
   const connection = mysql.createPool(process.env.DATABASE_URL!);
-  const sessionStore = new MySQLStore(options, connection);
+  const sessionStore = new MySQLStore(options, connection as any);
   
   return session({
     secret: process.env.SESSION_SECRET!,
