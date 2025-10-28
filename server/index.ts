@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
@@ -62,13 +63,26 @@ app.use((req, res, next) => {
     // this serves both the API and the client.
     // It is the only port that is not firewalled.
     const port = parseInt(process.env.PORT || '5000', 10);
-    server.listen({
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    }, () => {
-      log(`serving on port ${port}`);
-    });
+    
+    // Use different listen options based on platform
+    // Windows doesn't support reusePort option
+    const isWindows = process.platform === 'win32';
+    
+    if (isWindows) {
+      // Windows: simple listen without reusePort
+      server.listen(port, '0.0.0.0', () => {
+        log(`serving on port ${port}`);
+      });
+    } else {
+      // Linux/Mac: use reusePort for better performance
+      server.listen({
+        port,
+        host: "0.0.0.0",
+        reusePort: true,
+      }, () => {
+        log(`serving on port ${port}`);
+      });
+    }
   } catch (error) {
     console.error("Failed to start server:", error);
     process.exit(1);
